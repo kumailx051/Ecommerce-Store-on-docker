@@ -1,0 +1,27 @@
+# Node modules
+node_modules/
+
+# Data files (optional - remove these lines if you want to commit data)
+*/data/*.json
+!*/data/.gitkeep
+
+# Docker volumes
+.docker/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local

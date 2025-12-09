@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  restaurant-service:
+    build:
+      context: ./Restaurant-Service
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    container_name: restaurant-service
+    volumes:
+      - ./Restaurant-Service/data:/app/data
+
+  menu-service:
+    build:
+      context: ./menu-service
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    container_name: menu-service
+    depends_on:
+      - restaurant-service
+    volumes:
+      - ./menu-service/data:/app/data
+
+  order-service:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3003"
+    container_name: order-service
+    depends_on:
+      - restaurant-service
+      - menu-service
+    volumes:
+      - ./order-service/data:/app/data
+
+  payment-service:
+    build:
+      context: ./payment-service
+      dockerfile: Dockerfile
+    ports:
+      - "3004:3004"
+    container_name: payment-service
+    depends_on:
+      - order-service
+    volumes:
+      - ./payment-service/data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    container_name: frontend
+    depends_on:
+      - restaurant-service
+      - menu-service
+      - order-service
+      - payment-service
