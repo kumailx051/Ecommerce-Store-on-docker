@@ -1,27 +1,53 @@
-# Node modules
+```
+# Dependencies
 node_modules/
 
-# Data files (optional - remove these lines if you want to commit data)
-*/data/*.json
-!*/data/.gitkeep
+# Build outputs
+dist/
+build/
+target/
 
-# Docker volumes
-.docker/
+# Environment
+.env
+.env.local
+.env.*
 
-# OS files
+# Cache directories
+.cache/
+.node_cache/
+.npm/
+.yarn/
+
+# Logs
+*.log
+
+# OS generated files
 .DS_Store
 Thumbs.db
 
-# IDE files
+# IDE specific
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Logs
-*.log
-npm-debug.log*
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
 
-# Environment variables
-.env
-.env.local
+# Python specific
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg-info/
+.eggs/
+
+# Temporary files
+*.tmp
+*.temp
+*~
+```
